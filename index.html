@@ -546,7 +546,7 @@ Talleres|TAL|003a8c|ffffff|71|ARG
 Lanús|LAN|8a1538|ffffff|71|ARG
 Rosario Central|ROS|ffd200|003a8c|71|ARG
 San Lorenzo|SLO|003a8c|e30613|70|ARG
-Argentinos Juniors|ARJ|e30613|ffffff|70|ARG
+Argentinos Juniors|AAJ|e30613|ffffff|70|ARG
 Defensa y Justicia|DYJ|ffd200|00843d|69|ARG
 Huracán|HUR|ffffff|e30613|68|ARG
 Belgrano|BEL|6cace4|ffffff|68|ARG
@@ -556,7 +556,7 @@ Godoy Cruz|GOD|003a8c|ffffff|67|ARG
 Peñarol|PEN|ffd200|111111|71|URU
 Nacional|NAC|ffffff|003a8c|71|URU
 Defensor Sporting|DEF|6b2c91|ffffff|65|URU
-Liverpool|LIV|111111|003a8c|64|URU
+Liverpool-URU|LVU|111111|003a8c|64|URU
 Danubio|DAN|ffffff|111111|63|URU
 Montevideo Wanderers|MWA|111111|ffffff|62|URU
 Atlético Nacional|ATN|00843d|ffffff|71|COL
@@ -798,7 +798,7 @@ function oneLeg(t,ctx){const m=playMatch(t.w,t.s,ctx);t.l.push(m);t.win=m.gh>m.g
 function pairUp(ids,byes=0){const so=[...ids].sort((a,b)=>club(b).rat-club(a).rat),out=so.slice(0,byes).map(id=>mkTie(id,null)),rest=shuffle(so.slice(byes));for(let i=0;i+1<rest.length;i+=2){const[a,b]=[rest[i],rest[i+1]];out.push(club(a).rat>=club(b).rat?mkTie(a,b):mkTie(b,a))}return out}
 const WCL={AS:[['Urawa Reds','URA','d6001c','000000',74],['Ulsan HD','ULS','0047ab','f5c400',73],['Yokohama F. Marinos','YFM','003da5','e60012',73],['Al Sadd','SAD','000000','ffffff',75]],
  AR:[['Al-Hilal','HIL','1b4fb5','ffffff',81],['Al-Nassr','NAS','f7d117','1c3c8c',80],['Al-Ittihad','ITT','111111','f2c230',79],['Al-Ahli','AHL','0a7a3d','ffffff',78]],
- EU:[['Real Madrid','RMA','ffffff','d4af37',89],['Manchester City','MCI','6cabdd','1c2c5b',89],['Bayern de Munique','BAY','dc052d','ffffff',88],['Paris Saint-Germain','PSG','004170','da291c',87],['Barcelona','BAR','a50044','004d98',87],['Liverpool','LIV','c8102e','f6eb61',87],['Inter de Milão','INT','0068a8','111111',86],['Chelsea','CHE','034694','ffffff',86]]};
+ EU:[['Real Madrid','RMA','ffffff','d4af37',89],['Manchester City','MCI','6cabdd','1c2c5b',89],['Bayern de Munique','BAY','dc052d','ffffff',88],['Paris Saint-Germain','PSG','004170','da291c',87],['Barcelona','BAR','a50044','004d98',87],['Liverpool','LFC','c8102e','f6eb61',87],['Inter de Milão','INM','0068a8','111111',86],['Chelsea','CHE','034694','ffffff',86]]};
 const WCC={AS:'Ásia',AR:'Arábia Saudita',EU:'Europa'};
 function wClub(g){const [n,sh,c1,c2,rt]=pick(WCL[g]),id='w_'+sh;if(!S.cl[id])S.cl[id]={id,name:n,short:sh,c1:'#'+c1,c2:'#'+c2,rat:rt,cap:60000,country:WCC[g],div:10,style:pick(STYLES)};return id}
 function mkMundial(){const L=S.comps.LIB;if(!L||!L.champ||S.comps.MUN)return;const lc=L.champ,ar=wClub('AR'),as=wClub('AS'),eu=wClub('EU');const o=(a,b)=>club(a).rat>=club(b).rat?mkTie(a,b):mkTie(b,a);
